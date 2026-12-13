@@ -1,5 +1,11 @@
 [
   {
+    "slug": "power-query-environments",
+    "type": "concept",
+    "date": "2026-12-13",
+    "description": "Updated the Gen1-to-Gen2 migration guidance for the generally available Upgrade Wizard and API"
+  },
+  {
     "slug": "query-performance",
     "type": "pattern",
     "date": "2026-10-16",
@@ -28,11 +34,5 @@
     "type": "function",
     "date": "2026-10-15",
     "description": "Fixed the parameter order (offset, skip, take) and rebuilt the examples to match how the function really behaves"
-  },
-  {
-    "slug": "date-isincurrentmonth",
-    "type": "function",
-    "date": "2026-10-15",
-    "description": "Replaced example rows that didn't exist in the Sales table with an inline Orders table"
   }
 ]
