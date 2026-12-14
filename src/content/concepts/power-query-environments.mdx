@@ -57,7 +57,11 @@ As of the September 2026 release, a **new Power Query editor is in preview** in 
 
 Cloud-only dataflows available with Power BI Pro, PPU, or Premium. Stores data in CDM format (CSV files in ADLS Gen2 or internal Power BI storage). Supports scheduled refresh and on-premises sources via gateway. Limited to 50 tables per dataflow and a 512 KB mashup script size.
 
-Dataflows Gen1 **does not support** the new executeQuery API — that is exclusive to Fabric Dataflows Gen2. To migrate, use the **Dataflows Upgrade Wizard** (Preview, August 2026), which upgrades one or more Gen1 dataflows in place to Dataflow Gen2 (CI/CD) while keeping each dataflow's ID, name, schedule, and connections. It requires a Premium or Fabric workspace with Fabric enabled. Alternatives are **Save as Dataflow Gen2** for individual dataflows, or the Save As API for bulk/CI-CD workflows.
+Dataflows Gen1 **does not support** the executeQuery API, which requires Dataflow Gen2. The Dataflows Upgrade Wizard and Upgrade API for migrating Gen1 to Dataflow Gen2 (CI/CD) reached general availability in the [November 2026 Fabric release](https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311).
+
+The [Upgrade Wizard](https://learn.microsoft.com/en-us/fabric/data-factory/migrate-to-dataflow-gen2-using-upgrade-wizard) upgrades one or more dataflows in place, preserving each dataflow's ID, name, schedule, and supported connections. It requires a workspace on Fabric capacity where Fabric item creation is enabled, plus an Admin, Member, or Contributor workspace role. The [Upgrade API](https://learn.microsoft.com/en-us/rest/api/fabric/dataflow/upgrade) supports readiness assessment and bulk upgrades.
+
+An in-place upgrade replaces the Gen1 dataflow and can't be reversed. Use **Save As** if you need to create a Gen2 copy and retain the original. Before upgrading in place, review the assessment and check downstream dependencies.
 
 ### Excel Desktop
 
