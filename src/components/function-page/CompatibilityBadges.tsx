@@ -13,6 +13,11 @@ const labels: Record<keyof Compatibility, string> = {
   fabricNotebooks: "Fabric Notebooks",
 };
 
+const notes: Partial<Record<keyof Compatibility, string>> = {
+  fabricNotebooks:
+    "Runs through notebookutils.powerquery (preview) with a Fabric connection or gateway",
+};
+
 export default function CompatibilityBadges({ compatibility }: CompatibilityBadgesProps) {
   if (!compatibility) return null;
 
@@ -24,6 +29,7 @@ export default function CompatibilityBadges({ compatibility }: CompatibilityBadg
           <span
             key={key}
             className={`compat-badge ${compatibility[key] ? "compat-yes" : "compat-no"}`}
+            title={notes[key]}
           >
             {compatibility[key] ? "\u2713" : "\u2717"} {labels[key]}
           </span>

@@ -22,7 +22,7 @@ All authentication in `Web.Contents` flows through its second argument — an op
 | `Content` | binary | POST body |
 | `RelativePath` | text | Path appended to the base URL — required for dynamic endpoints that refresh in the Power BI Service |
 | `ManualStatusHandling` | list | HTTP status codes Power Query should return instead of raising an error |
-| `ManualCredentials` | logical | Set `true` to bypass Power Query's credential prompt |
+| `ManualCredentials` | logical | *Undocumented.* Set `true` to bypass Power Query's credential prompt (see note below) |
 | `Timeout` | duration | Maximum time to wait for a response; the default is 100 seconds (e.g. `#duration(0, 0, 5, 0)` for 5 minutes) |
 | `IsRetry` | logical | Set `true` to ignore any cached response and re-fetch from the server |
 | `ExcludedFromCacheKey` | list | Header names that should not be included in the cache key (useful for volatile auth headers) |
@@ -50,6 +50,8 @@ in
 ```
 
 `ManualCredentials = true` tells Power Query not to pop up its own credential dialog — you're handling authentication yourself via the headers.
+
+> **Note:** `ManualCredentials` isn't in Microsoft's [official Web.Contents options list](https://learn.microsoft.com/en-us/powerquery-m/web-contents). It's widely used, but it's undocumented, so its behavior could change without notice.
 
 ### Bearer Token (OAuth 2.0)
 

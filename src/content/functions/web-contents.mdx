@@ -46,7 +46,7 @@ The optional `options` record supports the following fields:
 | `ManualStatusHandling` | list | A list of HTTP status codes (e.g., `{404, 500}`) that should not raise an error, allowing you to handle them in M code. |
 | `IsRetry` | logical | Set to `true` to ignore any cached response and re-fetch from the server. |
 | `ExcludedFromCacheKey` | list | Header names that should not be included in the cache key (useful for volatile auth headers). |
-| `ManualCredentials` | logical | Set to `true` to bypass Power Query's credential prompt when you handle authentication yourself via `Headers`. |
+| `ManualCredentials` | logical | *Undocumented.* Set to `true` to bypass Power Query's credential prompt when you handle authentication yourself via `Headers`. Not in Microsoft's official options list, so behavior may change. |
 | `ApiKeyName` | text | Name of the API key parameter when using the Web API credential type. |
 
 ### Important notes

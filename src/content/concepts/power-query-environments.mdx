@@ -66,6 +66,8 @@ Pass a list of query names and a `section` document to evaluate several queries 
 - Query evaluation timeout of **230 seconds** (**180 seconds** through a gateway)
 - M documents up to **512 KiB**, query names up to 80 characters, up to 100 connections per document
 
+On this site, the **Fabric Notebooks** compatibility badge on function pages means the function runs through `notebookutils.powerquery`. Connectors that work in Dataflows (cloud sources, or on-premises sources through a gateway) are marked as supported; connectors that need local files or desktop-only drivers are not. Microsoft hasn't published a full list of supported sources for the preview yet.
+
 ### Power BI Desktop
 
 The original Power Query environment. Runs fully local on Windows (or Mac with limitations). Supports all connector types including local files, has a full Advanced Editor for M code, and supports custom connectors (.mez files). Data stays local until the model is published to the Power BI Service. No scheduled refresh without publishing.

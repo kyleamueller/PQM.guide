@@ -17,7 +17,7 @@ compatibility:
   excelDesktop: false
   excelOnline: false
   dataflows: true
-  fabricNotebooks: false
+  fabricNotebooks: true
 relatedFunctions:
   - "odata-feed"
   - "web-contents"
@@ -36,7 +36,7 @@ relatedConcepts: []
 
 **Query folding**: Limited. Some dimension and metric selections may fold to the Google Analytics Reporting API, but most filtering and transformations are performed in Power Query after data retrieval.
 
-**Platform availability**: Available in **Power BI Desktop** and **Power BI Service** (with cloud refresh). Also supported in **Dataflows**. Not available in Excel Desktop, Excel Online, or Fabric notebooks. In Power BI Service, the OAuth credential must be configured in the dataset's data source settings.
+**Platform availability**: Available in **Power BI Desktop** and **Power BI Service** (with cloud refresh). Also supported in **Dataflows**. Not available in Excel Desktop or Excel Online. In Fabric Notebooks it runs through `notebookutils.powerquery` (preview) with a Fabric connection. In Power BI Service, the OAuth credential must be configured in the dataset's data source settings.
 
 **Rate limits**: Google Analytics API enforces quota limits. Large queries or frequent refreshes may encounter rate limiting. Use date range filters and limit the number of dimensions and metrics to reduce API usage.
 

@@ -21,7 +21,7 @@ compatibility:
   excelDesktop: true
   excelOnline: false
   dataflows: true
-  fabricNotebooks: false
+  fabricNotebooks: true
 relatedFunctions:
   - "analysisservices-database"
   - "sql-database"
@@ -43,7 +43,7 @@ relatedFunctions:
 
 **Query folding**: Analysis Services is a fully foldable data source for MDX and DAX queries. Filter, column selection, and aggregation operations are translated into appropriate MDX or DAX and executed server-side.
 
-**Platform availability**: Available in Power BI Desktop, Power BI Service, Excel Desktop, and Dataflows. On-premises SSAS instances require an on-premises data gateway for refresh in the Power BI Service. Azure Analysis Services supports direct cloud refresh. Not available in Excel Online or Fabric Notebooks.
+**Platform availability**: Available in Power BI Desktop, Power BI Service, Excel Desktop, and Dataflows. On-premises SSAS instances require an on-premises data gateway for refresh in the Power BI Service. Azure Analysis Services supports direct cloud refresh. Not available in Excel Online. In Fabric Notebooks it runs through `notebookutils.powerquery` (preview) with a Fabric connection, via a gateway for on-premises SSAS.
 
 ## Examples
 

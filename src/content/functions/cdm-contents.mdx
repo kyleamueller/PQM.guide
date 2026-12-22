@@ -17,7 +17,7 @@ compatibility:
   excelDesktop: false
   excelOnline: false
   dataflows: true
-  fabricNotebooks: false
+  fabricNotebooks: true
 relatedFunctions:
   - "azurestorage-blobs"
   - "json-document"
@@ -33,7 +33,7 @@ relatedFunctions:
 
 **Query folding**: Not applicable. `Cdm.Contents` reads the CDM metadata and associated data files. Transformations are applied locally by the Power Query engine.
 
-**Platform availability**: Available in Power BI Desktop, Power BI Service, and Dataflows where CDM folder support is enabled. The Common Data Model connector is primarily designed for use with Dataflows and Azure Data Lake Storage Gen2. It is not available in Excel Desktop, Excel Online, or Fabric Notebooks in most scenarios.
+**Platform availability**: Available in Power BI Desktop, Power BI Service, and Dataflows where CDM folder support is enabled. The Common Data Model connector is primarily designed for use with Dataflows and Azure Data Lake Storage Gen2. It is not available in Excel Desktop or Excel Online in most scenarios. In Fabric Notebooks it runs through `notebookutils.powerquery` (preview) with a Fabric connection.
 
 ## Examples
 
