@@ -13,7 +13,7 @@
 
 ---
 
-- [ ] **Re-check Dataflow Gen2 output destinations** — Oct 2026 freshness pass couldn't load the destinations doc; the Sept 2026 Fabric summary mentions "New data destinations (GA)". Verify the list in `power-query-environments.mdx`.
+- [x] **Re-check Dataflow Gen2 output destinations** — Oct 2026 freshness pass couldn't load the destinations doc; the Sept 2026 Fabric summary mentions "New data destinations (GA)". Verify the list in `power-query-environments.mdx`. *Dec 2026: done. Added PostgreSQL (GA) and Google BigQuery / Amazon S3 (preview) from the destinations doc (updated 2026-11-04). The Fabric what's-new page also lists an Excel workbook destination (Sept 2026) that the destinations doc doesn't show yet; re-check next pass.*
 
 ## P3 — Valuable features, more design work
 
@@ -24,6 +24,9 @@
 ---
 
 ## P4 — Strategic / needs a decision first
+
+- [ ] **Decide what the `fabricNotebooks` compatibility flag means now** — Since Nov 2026, Fabric notebooks can run M through `notebookutils.powerquery.executeQuery` (preview, read-only, Fabric connections + gateway). The flag predates this; decide whether it now means "works through notebookutils.powerquery" and re-audit the `false` flags (connectors that need local files or desktop drivers likely stay `false`). Source: https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-power-query
+- [ ] **`ManualCredentials` isn't in Microsoft's Web.Contents docs** — `web-contents.mdx` and `api-authentication.mdx` list a `ManualCredentials` option, but the official options list (ApiKeyName, Content, ExcludedFromCacheKey, Headers, IsRetry, ManualStatusHandling, Query, RelativePath, Timeout) doesn't include it. Decide whether to keep it with an "undocumented" note or drop it from the examples.
 
 - [x] **TMDL script for sample tables** — In addition to the M/Power Query code, provide a TMDL script so users can load sample tables directly via that path. *(Kerski)*
 - [ ] **Autonomous monthly content review** — Replace the current "create a reminder issue" workflow with a Claude Code headless run that automatically researches Microsoft blogs/docs, updates stale content, and opens a PR. The original plan (`.claude/plans/autonomous-content-review.md`) was never committed; recover it from a local checkout or re-plan. Requires adding `ANTHROPIC_API_KEY` to GitHub Actions secrets.

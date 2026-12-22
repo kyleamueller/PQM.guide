@@ -42,7 +42,7 @@ The optional `options` record supports the following fields:
 | `Headers` | record | HTTP headers to include. e.g., `[Headers = [Authorization = "Bearer token123"]]` |
 | `Content` | binary | Supplying this field changes the request from GET to POST. The value becomes the POST body. |
 | `RelativePath` | text | A path segment appended to the base URL. Useful for dynamic endpoint construction. |
-| `Timeout` | duration | Override the default request timeout. e.g., `#duration(0, 0, 30, 0)` for 30 seconds. |
+| `Timeout` | duration | Override the default request timeout of 100 seconds. e.g., `#duration(0, 0, 5, 0)` for 5 minutes. Durations are `#duration(days, hours, minutes, seconds)`. |
 | `ManualStatusHandling` | list | A list of HTTP status codes (e.g., `{404, 500}`) that should not raise an error, allowing you to handle them in M code. |
 | `IsRetry` | logical | Set to `true` to ignore any cached response and re-fetch from the server. |
 | `ExcludedFromCacheKey` | list | Header names that should not be included in the cache key (useful for volatile auth headers). |

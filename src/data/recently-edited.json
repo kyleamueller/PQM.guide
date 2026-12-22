@@ -2,8 +2,14 @@
   {
     "slug": "power-query-environments",
     "type": "concept",
-    "date": "2026-12-13",
-    "description": "Updated the Gen1-to-Gen2 migration guidance for the generally available Upgrade Wizard and API"
+    "date": "2026-12-22",
+    "description": "Added Power Query in Fabric notebooks (preview), new Dataflow Gen2 destinations, and the 230-second executeQuery limit"
+  },
+  {
+    "slug": "web-contents",
+    "type": "function",
+    "date": "2026-12-22",
+    "description": "Fixed the Timeout example: #duration(0, 0, 30, 0) is 30 minutes, not 30 seconds; the default is 100 seconds"
   },
   {
     "slug": "query-performance",
@@ -28,11 +34,5 @@
     "type": "function",
     "date": "2026-10-15",
     "description": "Corrected facet names (NumericPrecision, NumericScale, and the rest) and showed the full facets record"
-  },
-  {
-    "slug": "table-alternaterows",
-    "type": "function",
-    "date": "2026-10-15",
-    "description": "Fixed the parameter order (offset, skip, take) and rebuilt the examples to match how the function really behaves"
   }
 ]
