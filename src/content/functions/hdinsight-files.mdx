@@ -21,7 +21,7 @@ compatibility:
   excelDesktop: true
   excelOnline: false
   dataflows: true
-  fabricNotebooks: false
+  fabricNotebooks: true
 relatedFunctions:
   - "hdinsight-containers"
   - "hdinsight-contents"
@@ -53,7 +53,7 @@ relatedConcepts: []
 
 **Query folding**: Not supported. Blob enumeration and all filtering are performed in Power Query after the blob list is retrieved from Azure Storage.
 
-**Platform availability**: Available in **Power BI Desktop**, **Power BI Service**, **Excel Desktop**, and **Dataflows**. Not available in Excel Online or Fabric notebooks. In Power BI Service, the storage account key credential must be configured in the dataset's data source settings for scheduled refresh.
+**Platform availability**: Available in **Power BI Desktop**, **Power BI Service**, **Excel Desktop**, and **Dataflows**. Not available in Excel Online. In Fabric Notebooks it runs through `notebookutils.powerquery` (preview) with a Fabric connection. In Power BI Service, the storage account key credential must be configured in the dataset's data source settings for scheduled refresh.
 
 **Combining files pattern**: Use the standard combine-files pattern: list blobs, filter by extension, parse each blob's `Content` with the appropriate function (`Csv.Document`, `Excel.Workbook`, `Json.Document`, etc.), then combine with `Table.Combine`.
 

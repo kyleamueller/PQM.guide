@@ -1,7 +1,7 @@
 ---
 title: "Where Power Query Runs"
 slug: "power-query-environments"
-description: "A complete map of every environment where Power Query M can be executed — from desktop tools to cloud dataflows to the new Fabric programmatic API."
+description: "A complete map of every environment where Power Query M can be executed — from desktop tools to cloud dataflows to Fabric's programmatic API and notebooks."
 relatedConcepts:
   - "query-folding"
   - "lazy-evaluation"
@@ -12,13 +12,13 @@ Power Query M runs in more places than most users realize. What started as a des
 
 ### Microsoft Fabric Dataflows Gen2
 
-Dataflows Gen2 is the most capable Power Query environment as of 2026. It runs in the cloud on the Modern Evaluator engine (rebuilt on .NET 8, **generally available as of February 2026**), supports 100+ connectors, and stores results as Delta tables in OneLake. Output destinations include Fabric Lakehouse (Tables and Files), Fabric Warehouse, Fabric SQL database, Azure SQL, Azure Data Explorer (Kusto), Azure Data Lake Storage Gen2, Fabric KQL database, SharePoint Files, and Snowflake.
+Dataflows Gen2 is the most capable Power Query environment as of 2026. It runs in the cloud on the Modern Evaluator engine (rebuilt on .NET 8, **generally available as of February 2026**), supports 100+ connectors, and stores results as Delta tables in OneLake. Output destinations include Fabric Lakehouse (Tables and Files), Fabric Warehouse, Fabric SQL database, Azure SQL, Azure Data Explorer (Kusto), Azure Data Lake Storage Gen2, Fabric KQL database, SharePoint Files, Snowflake, and PostgreSQL (generally available as of November 2026). Google BigQuery and Amazon S3 destinations are in preview as of November 2026 ([destinations reference](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings)).
 
 As of April 2026, every new Dataflow Gen2 item is created with CI/CD and Git integration support built in; the separate "Dataflow Gen2 Classic" option is gone. Existing classic items keep working and can be converted with **Save As**.
 
 Requires a Fabric capacity (not just Power BI Pro). Supports on-premises sources via gateway.
 
-At FabCon Atlanta 2026, Microsoft announced that **Variable Library integration is now generally available** in Dataflow Gen2, enabling enterprise-grade CI/CD and ALM patterns through centrally managed configuration. Additional improvements include enhanced SharePoint destination selection and Recent Tables in Modern Get Data for faster re-connection to previously used sources. Separately, at Build 2026 Microsoft announced that Azure Data Factory's **Mapping Data Flow transformations are now available inside Dataflow Gen2**, bringing low-code Spark-scale data engineering into the modern Fabric authoring experience.
+At FabCon Atlanta 2026, Microsoft announced that **Variable Library integration is now generally available** in Dataflow Gen2, enabling enterprise-grade CI/CD and ALM patterns through centrally managed configuration. Additional improvements include enhanced SharePoint destination selection and Recent Tables in Modern Get Data for faster re-connection to previously used sources. Separately, at Build 2026 Microsoft announced that Azure Data Factory's **Mapping Data Flow transformations are now available inside Dataflow Gen2**, bringing low-code Spark-scale data engineering into the modern Fabric authoring experience. Mapping Data Flow transforms reached **general availability** in the [November 2026 Fabric release](https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311), including bringing existing Mapping Data Flows over from ADF and Synapse.
 
 ### The Fabric Execute Query REST API (Preview, February 2026)
 
@@ -33,7 +33,7 @@ The API executes a query within a Dataflow Gen2 artifact, which provides the exe
 
 Key constraints in the current preview:
 
-- Queries must complete within **90 seconds**
+- Queries can run for up to **230 seconds** (the February 2026 announcement said 90 seconds; the [API reference](https://learn.microsoft.com/en-us/rest/api/fabric/dataflow/query-execution/execute-query) gives 230 as of November 2026)
 - **Read-only** — no write operations
 - Requires a Dataflow Gen2 artifact as the execution context
 - Requires Fabric capacity
@@ -43,13 +43,38 @@ Key constraints in the current preview:
 
 This is a foundational shift: Power Query is now a callable data transformation service, not just an authoring UI.
 
+### Fabric Notebooks — Power Query utilities (Preview, November 2026)
+
+Since the November 2026 Fabric release, Fabric notebooks can run M directly through `notebookutils.powerquery.executeQuery`, with results returned as PySpark DataFrames. No Dataflow Gen2 item is needed: you pass the M script plus the names or IDs of existing Fabric connections, including gateway-backed connections for on-premises sources.
+
+```powerquery
+// Called from a PySpark notebook cell:
+// df = notebookutils.powerquery.executeQuery("Products", script, connections=["<connection-id>"])
+// where script holds an M expression such as:
+let
+    Source = #table(
+        type table [Product = text, Quantity = Int64.Type],
+        {{"Bike", 2}, {"Helmet", 5}}
+    )
+in
+    Source
+```
+
+Pass a list of query names and a `section` document to evaluate several queries at once. Key constraints in the preview, per the [official documentation](https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-power-query):
+
+- **Read-only** — no write-back to data sources
+- Query evaluation timeout of **230 seconds** (**180 seconds** through a gateway)
+- M documents up to **512 KiB**, query names up to 80 characters, up to 100 connections per document
+
+On this site, the **Fabric Notebooks** compatibility badge on function pages means the function runs through `notebookutils.powerquery`. Connectors that work in Dataflows (cloud sources, or on-premises sources through a gateway) are marked as supported; connectors that need local files or desktop-only drivers are not. Microsoft hasn't published a full list of supported sources for the preview yet.
+
 ### Power BI Desktop
 
 The original Power Query environment. Runs fully local on Windows (or Mac with limitations). Supports all connector types including local files, has a full Advanced Editor for M code, and supports custom connectors (.mez files). Data stays local until the model is published to the Power BI Service. No scheduled refresh without publishing.
 
 Mac users have a reduced connector set and some M functions are unavailable.
 
-As of the September 2026 release, a **new Power Query editor is in preview** in Power BI Desktop (enable it under **File → Options and settings → Options → Preview features → New Power Query experience**). It brings the Power Query Online experience to Desktop: Modern Get Data, diagram view, schema view, step folding indicators, and the query plan view. Power Query templates exported from Desktop can also be imported into Dataflow Gen2.
+As of the September 2026 release, a **new Power Query editor is in preview** in Power BI Desktop (enable it under **File → Options and settings → Options → Preview features → New Power Query experience**). It brings the Power Query Online experience to Desktop: Modern Get Data, diagram view, schema view, step folding indicators, and the query plan view. Since the November 2026 release you can also switch between the new and legacy experiences from **Home → Get Data** without restarting, and the December 2026 release cut its load time roughly in half in Microsoft's benchmark. Some connectors and features are still missing; see [the new experience's limitations](https://learn.microsoft.com/en-us/power-bi/transform-model/power-query-new-experience-limitations). Power Query templates exported from Desktop can also be imported into Dataflow Gen2.
 
 ### Power BI Service — Dataflows Gen1 (Legacy)
 
@@ -95,7 +120,7 @@ Tabular models in SQL Server Analysis Services 2017+ and Azure Analysis Services
 
 - **Full local M engine:** Power BI Desktop, Excel Desktop (Windows)
 - **Cloud M engine (UI-driven):** Fabric Dataflows Gen2, Power BI Dataflows Gen1 *(Legacy — migration recommended)*, Excel Online, Power Automate/Apps Dataflows
-- **Cloud M engine + programmatic API:** Fabric Dataflows Gen2 only (as of Feb 2026 preview)
+- **Cloud M engine + programmatic API:** Fabric Dataflows Gen2 (executeQuery REST API) and Fabric Notebooks (`notebookutils.powerquery`, preview since Nov 2026)
 - **M-to-Spark translation:** Azure Data Factory Wrangling Data Flows
 - **Model processing context:** SQL Server / Azure Analysis Services
 

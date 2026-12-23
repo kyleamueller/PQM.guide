@@ -17,7 +17,7 @@ compatibility:
   excelDesktop: true
   excelOnline: false
   dataflows: true
-  fabricNotebooks: false
+  fabricNotebooks: true
 relatedFunctions:
   - "odata-feed"
   - "web-contents"
@@ -40,7 +40,7 @@ where `xxxx-xxxx` is the dataset identifier. The `.csv` extension tells the SODA
 
 **Pagination**: SODA APIs typically have a default row limit (often 1,000 rows). `Soda.Feed` may not automatically paginate through all rows of large datasets. For large datasets, consider using `Web.Contents` with SODA query parameters (`$limit`, `$offset`) to implement manual pagination, or use the OData endpoint if the portal supports it.
 
-**Platform availability**: Available in Power BI Desktop and Excel Desktop. Supported in Power BI Service for scheduled refresh. Available in Dataflows. Not available in Excel Online or Fabric Notebooks.
+**Platform availability**: Available in Power BI Desktop and Excel Desktop. Supported in Power BI Service for scheduled refresh. Available in Dataflows. Not available in Excel Online. In Fabric Notebooks it runs through `notebookutils.powerquery` (preview) with a Fabric connection.
 
 **Alternative approach**: For more control over filtering, pagination, and authentication, use `Web.Contents` to call the SODA API directly and parse the response with `Csv.Document` or `Json.Document`.
 
